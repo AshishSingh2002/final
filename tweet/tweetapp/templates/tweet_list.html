@@ -1,0 +1,138 @@
+{% extends "layout.html" %}
+
+{% block title %}Feed - Tweetbar{% endblock %}
+
+{% block content %}
+<div class="row mt-4">
+    <!-- Main Feed -->
+    <div class="col-lg-8">
+        <!-- Create Tweet Card (if authenticated) -->
+        {% if user.is_authenticated %}
+        <div class="card border-primary shadow-sm mb-4">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="avatar bg-primary text-white rounded-circle p-3 me-3" 
+                         style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;">
+                        {{ user.username|first|upper }}
+                    </div>
+                    <a href="{% url 'tweetapp:tweet_create' %}" class="btn btn-outline-primary w-100">
+                        What's on your mind, {{ user.username }}?
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Tweets Feed -->
+        {% if tweets %}
+            {% for tweet in tweets %}
+            <div class="card border-secondary shadow-sm mb-3">
+                <!-- Tweet Header -->
+                <div class="card-header bg-transparent border-bottom border-secondary">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            <div class="avatar bg-secondary text-white rounded-circle p-2 me-2" 
+                                 style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; font-size: 1rem;">
+                                {{ tweet.user.username|first|upper }}
+                            </div>
+                            <div>
+                                <h6 class="mb-0 fw-bold">{{ tweet.user.get_full_name|default:tweet.user.username }}</h6>
+                                <small class="text-muted">@{{ tweet.user.username }}</small>
+                            </div>
+                        </div>
+                        <small class="text-muted">
+                            {{ tweet.created_at|timesince }} ago
+                        </small>
+                    </div>
+                </div>
+
+                <!-- Tweet Content -->
+                <div class="card-body">
+                    <!-- Tweet Photo -->
+                    {% if tweet.photo %}
+                    <div class="mb-3">
+                        <img src="{{ tweet.photo.url }}" class="img-fluid rounded" alt="Tweet photo" 
+                             style="max-height: 400px; width: 100%; object-fit: cover;">
+                    </div>
+                    {% endif %}
+
+                    <!-- Tweet Text -->
+                    <p class="card-text mb-0 lh-lg">{{ tweet.text }}</p>
+                </div>
+
+                <!-- Tweet Footer (Actions) -->
+                {% if tweet.user == user %}
+                <div class="card-footer bg-transparent border-top border-secondary">
+                    <div class="btn-group w-100" role="group">
+                        <a href="{% url 'tweetapp:tweet_edit' tweet.id %}" 
+                           class="btn btn-outline-warning btn-sm flex-fill">
+                            ✏️ Edit
+                        </a>
+                        <a href="{% url 'tweetapp:tweet_delete' tweet.id %}" 
+                           class="btn btn-outline-danger btn-sm flex-fill">
+                            🗑️ Delete
+                        </a>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Tweet Meta -->
+                <div class="card-footer bg-transparent text-muted border-top border-secondary py-2">
+                    <small>
+                        📅 {{ tweet.created_at|date:"F j, Y \a\t H:i" }}
+                        {% if tweet.updated_at != tweet.created_at %}
+                        | ✏️ Edited {{ tweet.updated_at|timesince }} ago
+                        {% endif %}
+                    </small>
+                </div>
+            </div>
+            {% endfor %}
+
+        {% else %}
+            <!-- No Tweets Message -->
+            <div class="alert alert-info text-center py-5" role="alert">
+                <div style="font-size: 3rem; margin-bottom: 15px;">📝</div>
+                <h4 class="mb-2">No tweets yet</h4>
+                <p class="mb-0">
+                    {% if user.is_authenticated %}
+                        Be the first to share your thoughts!
+                        <a href="{% url 'tweetapp:tweet_create' %}" class="alert-link">Create a tweet</a>
+                    {% else %}
+                        <a href="{% url 'tweetapp:login' %}" class="alert-link">Login</a> 
+                        or 
+                        <a href="{% url 'tweetapp:register' %}" class="alert-link">register</a> 
+                        to start sharing!
+                    {% endif %}
+                </p>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-lg-4">
+        <!-- Stats Card -->
+        {% if user.is_authenticated %}
+        <div class="card border-success shadow-sm mb-4">
+            <div class="card-body">
+                <h6 class="card-title mb-3">📊 Your Stats</h6>
+                <div class="mb-2">
+                    <small class="text-muted">Total Tweets</small>
+                    <h5 class="mb-0">{{ user.tweet_set.count }}</h5>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Info Card -->
+        <div class="card border-info shadow-sm">
+            <div class="card-body">
+                <h6 class="card-title mb-3">ℹ️ About Tweetbar</h6>
+                <p class="card-text small text-muted mb-0">
+                    Share your thoughts, connect with the community, and make your voice heard. 
+                    Express yourself freely on Tweetbar!
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

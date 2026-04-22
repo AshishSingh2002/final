@@ -1,0 +1,49 @@
+{% extends 'layout.html' %}
+
+{% block title %}Logout - Tweetbar{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5 col-lg-4">
+        <div class="card border-warning shadow-lg">
+            <div class="card-body p-5 text-center">
+                <!-- Header -->
+                <h2 class="card-title mb-4">
+                    <span style="font-size: 2.5rem;">👋</span>
+                </h2>
+
+                <h3 class="mb-3">Are you sure?</h3>
+
+                <!-- Message -->
+                <p class="text-muted mb-4">
+                    You are about to log out from your account. You will need to log in again 
+                    to access your tweets and dashboard.
+                </p>
+
+                <!-- Confirmation Message -->
+                <div class="alert alert-info mb-4">
+                    <strong>Account:</strong> {{ user.username }}
+                </div>
+
+                <!-- Buttons -->
+                <form method="post" class="d-inline-block">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger me-2">
+                        Yes, Logout
+                    </button>
+                </form>
+                <a href="{% url 'tweetapp:dashboard' %}" class="btn btn-secondary">
+                    Cancel
+                </a>
+
+                <!-- Additional Info -->
+                <hr class="my-4">
+                <p class="text-muted small">
+                    <i class="fas fa-lock"></i> Your data is secure. You can log in anytime 
+                    to continue where you left off.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

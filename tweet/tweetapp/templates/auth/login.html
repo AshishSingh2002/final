@@ -1,0 +1,93 @@
+{% extends 'layout.html' %}
+
+{% block title %}Login - Tweetbar{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5 col-lg-4">
+        <div class="card border-secondary shadow-lg">
+            <div class="card-body p-5">
+                <!-- Header -->
+                <h2 class="card-title text-center mb-4">
+                    <span>🔐</span> Login
+                </h2>
+
+                <!-- Subtitle -->
+                <p class="text-center text-muted mb-4">
+                    Welcome back! Sign in to your account.
+                </p>
+
+                <!-- Login Form -->
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    <!-- Username Field -->
+                    <div class="mb-3">
+                        <label for="id_username" class="form-label">Username</label>
+                        {{ form.username }}
+                        {% if form.username.errors %}
+                            <div class="text-danger mt-2">
+                                {% for error in form.username.errors %}
+                                    <small>• {{ error }}</small><br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="mb-4">
+                        <label for="id_password" class="form-label">Password</label>
+                        {{ form.password }}
+                        {% if form.password.errors %}
+                            <div class="text-danger mt-2">
+                                {% for error in form.password.errors %}
+                                    <small>• {{ error }}</small><br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Non-field Errors -->
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger alert-dismissible fade show mb-3" role="alert">
+                            <strong>Login Failed!</strong>
+                            {% for error in form.non_field_errors %}
+                                <div>{{ error }}</div>
+                            {% endfor %}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endif %}
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary w-100 mb-3">
+                        Login
+                    </button>
+
+                    <!-- Register Link -->
+                    <p class="text-center text-muted">
+                        Don't have an account?
+                        <a href="{% url 'tweetapp:register' %}" class="text-primary text-decoration-none">
+                            Register here
+                        </a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Demo Credentials Info (Optional - Remove in Production) -->
+{% if DEBUG %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-5 col-lg-4">
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            <strong>Demo Credentials (Development Only):</strong>
+            <p class="mb-0 mt-2">
+                Create a new account to get started!
+            </p>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+
+{% block title %}
+    Edit Tweet
+{% endblock %}
+
+{% block content %}
+    <div class="container mt-5">
+        <h1>Edit Tweet</h1>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="id_text" class="form-label">Tweet Text</label>
+                {{ form.text }}
+            </div>
+            <div class="mb-3">
+                <label for="id_photo" class="form-label">Photo</label>
+                {{ form.photo }}
+            </div>
+            <button type="submit" class="btn btn-primary">Update Tweet</button>
+            <a href="{% url 'tweetapp:tweet_list' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+{% endblock %}

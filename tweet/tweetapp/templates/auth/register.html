@@ -1,0 +1,117 @@
+{% extends 'layout.html' %}
+
+{% block title %}Register - Tweetbar{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="card border-secondary shadow-lg">
+            <div class="card-body p-5">
+                <!-- Header -->
+                <h2 class="card-title text-center mb-4">
+                    <span>🎉</span> Create Account
+                </h2>
+
+                <!-- Subtitle -->
+                <p class="text-center text-muted mb-4">
+                    Join Tweetbar and share your thoughts with the world!
+                </p>
+
+                <!-- Registration Form -->
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    <!-- Username Field -->
+                    <div class="mb-3">
+                        <label for="id_username" class="form-label">Username</label>
+                        {{ form.username }}
+                        <small class="form-text text-muted d-block mt-1">
+                            Max 150 characters. Letters, digits, @, ., -, and _ only.
+                        </small>
+                        {% if form.username.errors %}
+                            <div class="text-danger mt-2">
+                                {% for error in form.username.errors %}
+                                    <small>• {{ error }}</small><br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Email Field -->
+                    <div class="mb-3">
+                        <label for="id_email" class="form-label">Email Address</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                            <div class="text-danger mt-2">
+                                {% for error in form.email.errors %}
+                                    <small>• {{ error }}</small><br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="mb-3">
+                        <label for="id_password1" class="form-label">Password</label>
+                        {{ form.password1 }}
+                        <small class="form-text text-muted d-block mt-1">
+                            • Minimum 8 characters<br>
+                            • Cannot be entirely numeric<br>
+                            • Cannot be too similar to username
+                        </small>
+                        {% if form.password1.errors %}
+                            <div class="text-danger mt-2">
+                                {% for error in form.password1.errors %}
+                                    <small>• {{ error }}</small><br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Confirm Password Field -->
+                    <div class="mb-4">
+                        <label for="id_password2" class="form-label">Confirm Password</label>
+                        {{ form.password2 }}
+                        {% if form.password2.errors %}
+                            <div class="text-danger mt-2">
+                                {% for error in form.password2.errors %}
+                                    <small>• {{ error }}</small><br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary w-100 mb-3">
+                        Create Account
+                    </button>
+
+                    <!-- Login Link -->
+                    <p class="text-center text-muted">
+                        Already have an account?
+                        <a href="{% url 'tweetapp:login' %}" class="text-primary text-decoration-none">
+                            Login here
+                        </a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Password Requirements Info -->
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+            <strong>Password Requirements:</strong>
+            <ul class="mb-0 mt-2">
+                <li>At least 8 characters long</li>
+                <li>Should not contain only numbers</li>
+                <li>Should not be similar to your username</li>
+                <li>Should not be a common password</li>
+            </ul>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+{% endblock %}

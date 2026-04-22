@@ -1,0 +1,96 @@
+{% extends "layout.html" %}
+
+{% block title %}Home - Tweetbar{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section py-5 text-center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 10px; margin-top: 20px;">
+    <h1 class="display-4 fw-bold text-white mb-4">
+        🐦 Welcome to Tweetbar
+    </h1>
+    <p class="lead text-white mb-4">
+        Share your thoughts, connect with others, and make your voice heard.
+    </p>
+
+    {% if user.is_authenticated %}
+        <!-- Authenticated User Actions -->
+        <div class="btn-group" role="group">
+            <a href="{% url 'tweetapp:tweet_create' %}" class="btn btn-light btn-lg me-2">
+                ✍️ Create a Tweet
+            </a>
+            <a href="{% url 'tweetapp:tweet_list' %}" class="btn btn-outline-light btn-lg">
+                👀 View Feed
+            </a>
+        </div>
+    {% else %}
+        <!-- Unauthenticated User Actions -->
+        <p class="text-white mb-4">Get started by creating an account today!</p>
+        <div class="btn-group" role="group">
+            <a href="{% url 'tweetapp:login' %}" class="btn btn-light btn-lg me-2">
+                🔐 Login
+            </a>
+            <a href="{% url 'tweetapp:register' %}" class="btn btn-outline-light btn-lg">
+                🎉 Register Now
+            </a>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Features Section -->
+<div class="row mt-5">
+    <div class="col-md-4 mb-4">
+        <div class="card text-center border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div style="font-size: 3rem; margin-bottom: 15px;">✍️</div>
+                <h5 class="card-title">Share Thoughts</h5>
+                <p class="card-text text-muted">
+                    Share your ideas and thoughts with a community of like-minded people.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card text-center border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div style="font-size: 3rem; margin-bottom: 15px;">🖼️</div>
+                <h5 class="card-title">Add Photos</h5>
+                <p class="card-text text-muted">
+                    Enhance your tweets with beautiful photos and images.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card text-center border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div style="font-size: 3rem; margin-bottom: 15px;">🤝</div>
+                <h5 class="card-title">Connect</h5>
+                <p class="card-text text-muted">
+                    Build meaningful connections and engage with the community.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Call to Action -->
+{% if not user.is_authenticated %}
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card bg-primary text-white text-center border-0 shadow">
+            <div class="card-body p-5">
+                <h3 class="card-title mb-3">Ready to get started?</h3>
+                <p class="card-text mb-4">
+                    Join thousands of users sharing their thoughts on Tweetbar.
+                </p>
+                <a href="{% url 'tweetapp:register' %}" class="btn btn-light btn-lg">
+                    Create Your Account
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
