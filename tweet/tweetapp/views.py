@@ -8,14 +8,12 @@ from .models import Tweet
 from .forms import TweetForm, UserRegistrationForm, UserLoginForm
 
 
-# ============================================================================
-# AUTHENTICATION VIEWS
-# ============================================================================
+
 
 @require_http_methods(["GET", "POST"])
 def register(request):
     if request.user.is_authenticated:
-        return redirect('tweetapp:dashboard')   # changed
+        return redirect('tweetapp:dashboard')   
 
     if request.method == 'POST':
         form = UserRegistrationForm(request.POST)
@@ -25,7 +23,7 @@ def register(request):
                 request,
                 'Registration successful! Please log in with your credentials.'
             )
-            return redirect('tweetapp:login')   # changed
+            return redirect('tweetapp:login')   
         else:
             for field, errors in form.errors.items():
                 for error in errors:
@@ -40,7 +38,7 @@ def register(request):
 @require_http_methods(["GET", "POST"])
 def login_view(request):
     if request.user.is_authenticated:
-        return redirect('tweetapp:dashboard')   # changed
+        return redirect('tweetapp:dashboard')   
 
     if request.method == 'POST':
         form = UserLoginForm(request, data=request.POST)
@@ -48,7 +46,7 @@ def login_view(request):
             user = form.get_user()
             login(request, user)
             messages.success(request, f'Welcome back, {user.username}!')
-            return redirect('tweetapp:dashboard')   # changed
+            return redirect('tweetapp:dashboard')   
         else:
             messages.error(request, 'Invalid username or password.')
     else:
@@ -58,9 +56,9 @@ def login_view(request):
     return render(request, 'auth/login.html', context)
 
 
-@login_required(login_url='tweetapp:login')   # changed
+@login_required(login_url='tweetapp:login')   
 @require_http_methods(["GET", "POST"])
-@login_required(login_url='tweetapp:login')
+#@login_required(login_url='tweetapp:login')
 @require_http_methods(["POST"])
 def logout_view(request):
     logout(request)
@@ -68,7 +66,7 @@ def logout_view(request):
     return redirect('index')
 
 
-@login_required(login_url='tweetapp:login')   # changed
+@login_required(login_url='tweetapp:login')   
 def dashboard(request):
     tweets_count = Tweet.objects.filter(user=request.user).count()
     context = {
@@ -78,9 +76,7 @@ def dashboard(request):
     return render(request, 'dashboard.html', context)
 
 
-# ============================================================================
-# TWEET VIEWS
-# ============================================================================
+
 
 def index(request):
     return render(request, 'index.html', {'page_title': 'Home'})
@@ -95,7 +91,7 @@ def tweet_list(request):
     return render(request, 'tweet_list.html', context)
 
 
-@login_required(login_url='tweetapp:login')   # changed
+@login_required(login_url='tweetapp:login')   
 def tweet_create(request):
     if request.method == 'POST':
         form = TweetForm(request.POST, request.FILES)
@@ -114,7 +110,7 @@ def tweet_create(request):
     return render(request, 'tweet_form.html', context)
 
 
-@login_required(login_url='tweetapp:login')   # changed
+@login_required(login_url='tweetapp:login')   
 def tweet_edit(request, tweet_id):
     tweet = get_object_or_404(Tweet, pk=tweet_id, user=request.user)
 
@@ -133,7 +129,7 @@ def tweet_edit(request, tweet_id):
     return render(request, 'tweet_edit_form.html', context)
 
 
-@login_required(login_url='tweetapp:login')   # changed
+@login_required(login_url='tweetapp:login')   
 def tweet_delete(request, tweet_id):
     tweet = get_object_or_404(Tweet, pk=tweet_id, user=request.user)
 
